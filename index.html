@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار ذكاء سريع · 20 سؤال في 15 دقيقة</title>
+<meta name="description" content="اختبار ذكاء تقديري: 20 سؤال في المنطق والحساب واللغة والمتتاليات والحكم الموقفي، مع مؤقت ونتيجة وتقدير للنسبة المئوية.">
+<meta property="og:title" content="اختبار ذكاء سريع · 20 سؤال في 15 دقيقة">
+<meta property="og:description" content="20 سؤال اختيار من متعدد، مؤقت 15 دقيقة، نتيجة وتقدير للنسبة المئوية، ومراجعة لكل سؤال.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4efec">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+    <header class="top">
+        <span class="brand">اختبار ذكاء</span>
+        <span class="badge">20 سؤال · 15 دقيقة</span>
+    </header>
+
+    <main>
+        <section id="intro" class="screen">
+            <h1>اختبار ذكاء في 15 دقيقة</h1>
+            <p class="lead">عشرين سؤال اختيار من متعدد في المنطق والحساب واللغة والمتتاليات والحكم الموقفي، بمؤقت ونتيجة ومراجعة لكل سؤال.</p>
+
+            <div class="card">
+                <h2>القواعد</h2>
+                <ul class="rules">
+                    <li>20 سؤال، كل واحد 4 اختيارات وإجابة صح واحدة.</li>
+                    <li>الوقت الكلي 15 دقيقة، والعد التنازلي بيبدأ أول ما تضغط ابدأ.</li>
+                    <li>تقدر ترجع لأي سؤال فات وتغيّر إجابتك، والمؤقت مش بيقف.</li>
+                    <li>من غير آلة حاسبة ومن غير ورقة. أول إجابة تيجي في دماغك غالباً أصدق.</li>
+                    <li>لو الوقت خلص، الاختبار بيتسلّم لوحده وبيتحسب اللي جاوبته.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>المحاور</h2>
+                <div class="cats">
+                    <span>منطق واستنتاج <b>5</b></span>
+                    <span>حساب وكمّ <b>5</b></span>
+                    <span>لغة ومعاني <b>5</b></span>
+                    <span>متتاليات عددية <b>3</b></span>
+                    <span>حكم موقفي <b>2</b></span>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>قبل ما تبدأ</strong>
+                <p>ده اختبار تقديري للفضول، مش اختبار معياري متقنن. النتيجة بتديك فكرة عن نوع تفكيرك وسرعتك، مش رقم نهائي عن ذكاءك.</p>
+            </div>
+
+            <button id="start" class="btn primary wide" type="button">ابدأ الاختبار</button>
+            <p class="hint">15 دقيقة بتبدأ تعد من دلوقتي.</p>
+        </section>
+
+        <section id="quiz" class="screen" hidden>
+            <div class="quiz-sticky">
+                <div class="quiz-top">
+                    <span id="progress-text" class="progress-text"></span>
+                    <span id="timer" class="timer" dir="ltr" aria-label="الوقت الباقي">15:00</span>
+                </div>
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" aria-label="تقدمك في الاختبار">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+
+            <p id="question-cat" class="cat"></p>
+            <h2 id="question-text" class="question"></h2>
+            <div id="options" class="options"></div>
+
+            <div class="nav">
+                <button id="prev" class="btn ghost" type="button">السابق</button>
+                <button id="next" class="btn primary" type="button">التالي</button>
+            </div>
+
+            <div id="chips" class="chips" role="group" aria-label="انتقل لسؤال"></div>
+            <p id="hint" class="hint"></p>
+        </section>
+
+        <section id="result" class="screen" hidden>
+            <div class="score">
+                <p class="score-label">تقدير الذكاء</p>
+                <p id="result-iq" class="score-iq" dir="ltr">100</p>
+                <p id="result-pct" class="score-pct"></p>
+                <p id="result-band" class="score-band"></p>
+            </div>
+
+            <p id="result-note" class="result-note"></p>
+
+            <div class="card stats">
+                <div><span>إجابات صح</span><b id="result-raw"></b></div>
+                <div><span>الوقت المستخدم</span><b id="result-time"></b></div>
+                <div><span>أسئلة سبتها</span><b id="result-skipped"></b></div>
+            </div>
+
+            <div class="card">
+                <h2>كل محور لوحده</h2>
+                <div id="result-cats" class="cat-rows"></div>
+            </div>
+
+            <div class="note">
+                <strong>الرقم ده تقدير مش تشخيص</strong>
+                <p>الحساب بيفترض إن نتايج الاختبار بتتوزع زي اختبارات الذكاء المعيارية (متوسط 100 وانحراف 15). الاختبار نفسه مش متقنن على عينة كبيرة، فالتقدير بيتغير لو أعدت الاختبار وانت مرتاح. الاختبارات الحقيقية بتتعمل في ظروف مضبوطة وبتصححها جهة متخصصة.</p>
+            </div>
+
+            <button id="review-toggle" class="btn secondary wide" type="button">اعرض كل الأسئلة وإجاباتها</button>
+            <div id="review-list" class="review" hidden></div>
+
+            <button id="retake" class="btn primary wide" type="button">ابدأ الاختبار من الأول</button>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p>النتيجة بتتحسب على جهازك وبس. مفيش إجابات بتتبعت لأي حد.</p>
+    </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
