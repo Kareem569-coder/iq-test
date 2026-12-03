@@ -185,8 +185,9 @@ function normalCdf(z) {
 }
 
 function estimate(raw) {
-    const iq = Math.round(100 + 15 * (raw - RAW_MEAN) / RAW_SD);
-    const percentile = Math.round(normalCdf((iq - 100) / 15) * 100);
+    // Floor and ceiling keep the estimate inside the range a real test reports.
+    const iq = Math.min(145, Math.max(70, Math.round(100 + 15 * (raw - RAW_MEAN) / RAW_SD)));
+    const percentile = Math.max(1, Math.round(normalCdf((iq - 100) / 15) * 100));
     return { iq, percentile };
 }
 
